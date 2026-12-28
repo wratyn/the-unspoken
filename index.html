@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>the unspoken</title>
+<style>
+  html, body { margin: 0; height: 100%; background: #07060c; overflow: hidden; touch-action: none; }
+  body { display: grid; place-items: center; }
+  canvas { image-rendering: pixelated; image-rendering: crisp-edges; image-rendering: pixelated; display: block; }
+  #touch { display: none; }
+  @media (hover: none) and (pointer: coarse) {
+    #touch { display: block; }
+    #touch div { position: fixed; bottom: max(14px, env(safe-area-inset-bottom)); display: grid; gap: 8px; }
+    #touch .kiri { left: 14px; grid-template-columns: repeat(3, 52px); }
+    #touch .kanan { right: 14px; }
+    #touch button {
+      width: 52px; height: 52px; border-radius: 10px; border: 1px solid #ffffff55;
+      background: #1b152699; color: #fff4dc; font: 20px system-ui; touch-action: none; user-select: none; -webkit-user-select: none;
+    }
+    #touch .kanan button { width: 68px; height: 68px; border-radius: 50%; }
+    #touch .atas { grid-column: 2; }
+    #touch .l { grid-column: 1; }
+  }
+</style>
+</head>
+<body>
+<canvas id="game" aria-label="the unspoken, sebuah game cerita pixel"></canvas>
+<div id="touch">
+  <div class="kiri">
+    <button class="atas" data-k="UJ" aria-label="Atas">&#8593;</button>
+    <button class="l" data-k="L" aria-label="Kiri">&#8592;</button>
+    <button data-k="D" aria-label="Bawah">&#8595;</button>
+    <button data-k="R" aria-label="Kanan">&#8594;</button>
+  </div>
+  <div class="kanan"><button data-k="A" aria-label="Aksi">E</button></div>
+</div>
+<script src="js/engine.js"></script>
+<script src="js/suara.js"></script>
+<script src="js/cerita.js"></script>
+<script src="js/art.js"></script>
+<script src="js/dasar.js"></script>
+<script src="js/sinema.js"></script>
+<script src="js/sinema2.js"></script>
+<script src="js/waktu.js"></script>
+<script src="js/awal.js"></script>
+<script src="js/sesudah.js"></script>
+<script src="js/akhir.js"></script>
+</body>
+</html>
