@@ -153,6 +153,34 @@ document.querySelectorAll('#touch button').forEach(b => {
     b.addEventListener(ev, () => ks.forEach(up));
 });
 
+// ---------- Geser isi chat: roda mouse, trackpad, seret dengan jari atau mouse, dan panah atas bawah ----------
+// usap.T diisi tiap kali ada chat yang bisa digeser di layar. Positif = ke pesan yang lebih lama.
+const usap = { T: -9, st: null, d: 0, v: 0, y: null };
+const bisaUsap = () => T - usap.T < 12, // layar lambat bisa menjalankan beberapa langkah per gambar
+  skalaLayar = () => H / (cv.clientHeight || H);
+cv.addEventListener('wheel', e => {
+  if (!bisaUsap() || e.ctrlKey) return;
+  e.preventDefault(); usap.d -= e.deltaY * (e.deltaMode === 1 ? 16 : 1) * skalaLayar(); usap.v = 0;
+}, { passive: false });
+cv.addEventListener('pointerdown', e => { if (!bisaUsap()) return; audioOn(); usap.y = e.clientY; usap.v = 0; try { cv.setPointerCapture(e.pointerId); } catch (_) {} });
+cv.addEventListener('mousedown', e => { if (bisaUsap()) e.preventDefault(); });
+cv.addEventListener('pointermove', e => { if (usap.y == null) return; const d = (e.clientY - usap.y) * skalaLayar(); usap.y = e.clientY; usap.d += d; usap.v = usap.v * 0.4 + d * 0.6; });
+for (const ev of ['pointerup', 'pointercancel']) cv.addEventListener(ev, () => { usap.y = null; });
+function ambilUsap() { // jarak geser untuk frame ini, dengan sisa luncuran setelah jari dilepas
+  let d = usap.d; usap.d = 0;
+  if (usap.y == null) { d += usap.v; usap.v *= 0.92; if (Math.abs(usap.v) < 0.05) usap.v = 0; } else if (!d) usap.v *= 0.7;
+  return d;
+}
+function gulirTick() {
+  if (!bisaUsap()) { usap.st = null; usap.d = usap.v = 0; usap.y = null; return; }
+  const st = usap.st; if (!st) return;
+  let d = ambilUsap(); if (!ui.pick && !ui.bar) d += (held.U ? 2.4 : 0) - (held.D ? 2.4 : 0);
+  if (d) st.turun = false; else if (st.turun) { d = -Math.max(1, st.gulir * 0.18); if (st.gulir <= 1) st.turun = false; }
+  const baru = clamp((st.gulir || 0) + d, 0, st.maks || 0);
+  if (baru !== st.gulir) { if (d) st.geserT = T; st.gulir = baru; }
+  if (st.gulir < 3) st.baru = false;
+}
+
 // ---------- Suara (semuanya disintesis, tanpa file) ----------
 let ac = null, master = null, muted = false, noiseBuf = null;
 function audioOn() {
@@ -494,6 +522,7 @@ function step() {
   musicTick();
   suasanaTick();
   rekTick();
+  gulirTick();
   for (const k in hit) hit[k] = false;
 }
 function render() {

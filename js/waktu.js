@@ -72,6 +72,7 @@ function* napas(st, S) { // bernapas sendiri: tahan untuk menarik, lepas untuk m
 }
 function* bab12() {
   const S = CERITA.bab12, L = 1180, r = rng(8);
+  yield* cutsceneAlbum(); yield* cutsceneSimulasi();
   lagu('ulang'); suasana('hampa', 1.5);
   yield* dialog(S.buka);
   const [lt, lc] = mk(L, H); lantaiBatin(lc, 0, L, GY, r);
@@ -150,9 +151,9 @@ function* lepasLampu(S) {
   });
 }
 
-// ---------- BAB 13: yang akhirnya kutulis, lalu ending ----------
-function* bab13() {
-  const S = CERITA.bab13, P = CERITA.prolog, st = { tgl: P.tgl, baris: P.hari.map(h => ({ l: wrap(h[h.length - 1], 264), n: 999, lama: true })) };
+// ---------- BAB 14: yang akhirnya kutulis, lalu ending ----------
+function* bab14() {
+  const S = CERITA.bab14, P = CERITA.prolog, st = { tgl: P.tgl, baris: P.hari.map(h => ({ l: wrap(h[h.length - 1], 264), n: 999, lama: true })) };
   lagu('akhir'); suasana('kamar', 1.5);
   setLatar(c => gambarBuku(c, st));
   yield* fadeTo(0, 60);

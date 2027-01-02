@@ -1,7 +1,7 @@
 // Prolog, bab 10, dan bab 11. Kalimatnya ada di cerita.js.
 'use strict';
 
-// ---------- Buku catatan: dipakai di prolog dan bab 13 ----------
+// ---------- Buku catatan: dipakai di prolog dan bab 14 ----------
 function gambarBuku(c, st) {
   dgrad2(c, 0, 0, W, H, '#4a2f3c', '#1d1322');
   for (let y = 10; y < H; y += 22) R(c, 0, y, W, 1, 'rgba(20,10,20,.25)');
@@ -59,8 +59,9 @@ function* bab10() {
   const S = CERITA.bab10, r = rng(6);
   const st = { tenang: 0.4, redup: 0, hari: '', chat: null, turun: 0, kata: 0 }, h = { x: 64 }, d = { x: 420, dir: -1, ph: -1, pose: 'jalan' };
   const gema = Array.from({ length: 16 }, (_, i) => ({ s: CERITA.kata[i % 3], x: 20 + r() * 340, y: 28 + r() * 84, f: r() * 6 }));
-  lagu('sepi'); suasana('kamar', 1.5);
+  lagu('sepi'); suasana('toko', 1.5);
   yield* dialog(S.buka);
+  yield* cutsceneBelajar(); yield* wait(30); yield* dialog(S.sesudahBelajar); lagu('sepi'); suasana('kamar', 1.5);
   setLatar(c => {
     c.drawImage(kamarSiang(), 0, 0);
     for (const x of [154, 194]) dgrad2(c, x, 30, x === 154 ? 37 : 36, 58, '#1a2350', '#6a5a8c'); // langit malam di jendela
@@ -128,7 +129,7 @@ function gambarBenang(c, q) {
 }
 // Yang dipilih muncul dulu, lalu hurufnya berubah jadi kalimat lain sebelum terkirim
 function* kirimBeda(st, hati, keluar) {
-  const m = { d: 'aku', t: hati }; st.list.push(m); st.geser = 14; yield* wait(50);
+  const m = { d: 'aku', t: hati }; st.list.push(m); st.geser = 14; st.turun = true; yield* wait(50);
   const n = Math.max(hati.length, keluar.length), acak = rng(hati.length);
   const urut = Array.from({ length: n }, () => acak());
   for (let k = 0; k <= 46; k++) {

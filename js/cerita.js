@@ -17,7 +17,7 @@ const CERITA = {
   // Tiga hal yang diejek: badan, muka, rambut. Urutannya dipakai cermin di bab 8. [ASLI]
   kata: ['short torso', 'literally beast', 'ga suka rambutnya'],
 
-  judul: ['Catatan Harian', 'Tujuh Setengah Menit', 'Setahun Setengah', 'GELEX', 'Love Epiphany', 'May I?', 'Kaca Besar', 'A Tragedy', 'Yang Tertinggal di Kepala', 'Empat Jam', 'Tenang Sebentar', 'Tarik Ulur', 'Kalau Waktu Bisa Diulang', 'Yang Akhirnya Kutulis'],
+  judul: ['Catatan Harian', 'Tujuh Setengah Menit', 'Setahun Setengah', 'GELEX', 'Love Epiphany', 'May I?', 'Kaca Besar', 'A Tragedy', 'Yang Tertinggal di Kepala', 'Empat Jam', 'Tenang Sebentar', 'Tarik Ulur', 'Kalau Waktu Bisa Diulang', 'Sekali Lagi', 'Yang Akhirnya Kutulis'],
 
   // Pembuka: malam di Desember 2026, lalu waktu diputar mundur ke awal. Bab 12 kembali ke malam yang sama. [KARANG]
   ulang: {
@@ -28,7 +28,7 @@ const CERITA = {
     tanggal: ['12 Des 2026', '9 Des 2026', '8 Nov 2026', '7 Nov 2026', '2 Okt 2026', '29 Agu 2026', '28 Agu 2026', '14 Agu 2026', 'Jul 2026', 'Apr 2026', 'Jul 2025', '12 Jan 2025', 'Des 2024']
   },
 
-  // Sebelum semuanya. Kalimat yang tercoret di sini kembali di bab 13.
+  // Sebelum semuanya. Kalimat yang tercoret di sini kembali di bab 14.
   prolog: {
     buka: [
       ['', 'Riki. Mahasiswa Ilmu Aktuaria di Jogja. Waktu pandemi, tiap hari main game dan ngobrol sama teman online, sampai lancar bahasa Inggris.'],
@@ -71,6 +71,7 @@ const CERITA = {
     sisiDia: [['', 'Di kamar lain, ada yang belum mau udahan.']],
     iklan: ['Iklan 1/3: panci anti lengket', 'Iklan 2/3: game yang katanya seru', 'Iklan 3/3: panci lagi'],
     pesan: ['hii, sorry it took me this long to chat because I dont have any tickets, and I have to watch the ads first hahah', 'I\'d like to know further information regarding the scholarship u told meee', 'sawryyy kalau kesannya ga sopannn'], // [ASLI]
+    tglPesan: '12 Jan 2025',
     tutup: [['', 'Dia nonton semua iklan cuma untuk mengirim pesan itu. Aku nggak lihat.']]
   },
 
@@ -96,6 +97,7 @@ const CERITA = {
     ],
     langsungBuka: [['', '14 Agustus 2026. Untuk pertama kalinya, kami membuka aplikasi itu di waktu yang sama.']],
     langsung: [['dia', 'OMG HOW DID U KNOW 3 agus lagi pionirr'], ['dia', 'it was amazing!! the whole week was amazing'], ['aku', 'i remembered i was that excited too'], ['dia', 'U WENT THERE?'], ['aku', 'I AM UGM STUDENT WYM'], ['dia', 'WAIT BRO I THOUGHT U WENT TO JAPAN'], ['aku', 'NOOO'], ['aku', 'i was in japan 2 weeks ago'], ['dia', 'KAMU FAKULTAS APA OMAIGAT'], ['aku', 'SANTAI'], ['aku', 'im 24 batch. otw tua'], ['dia', 'gamatu'], ['aku', 'Please stoppp'], ['dia', 'NGAKAK BGT JIRSS GA ESPEK'], ['aku', 'u free rn? hop in a call'], ['dia', 'WAT'], ['dia', 'WAIT'], ['dia', 'mba kostnya lg bersihin my room'], ['dia', 'DO U MIND WAITING'], ['aku', 'yeaa np']],
+    telepon: 'E: telepon',
     tutup: [['', 'Kali ini panggilannya satu jam. Nggak ada yang menghitung mundur.']]
   },
 
@@ -164,7 +166,7 @@ const CERITA = {
       'You are one who is very nice, charming, kind, amazing, cool, listening, caring and narsis above all.',
       'I hope my messages are read by you with the same sincerity I put into writing them.\n\nWholeheartedly.'
     ],
-    suratTutup: [['aku', 'Kubaca berkali-kali malam itu.', 'senyum'], ['', 'September penuh hal kecil. Jibbits untuk Crocs-ku. Es krim McD Jakal malam-malam. Kalkulus, sambil dia menyender di pundakku.']],
+    suratTutup: [['aku', 'Kubaca berkali-kali malam itu.', 'senyum'], ['', 'September penuh hal kecil. Jibbits untuk Crocs-ku. Es krim McD Jakal malam-malam.']],
     siapBuka: [['aku', 'Bingkai kayu, kertas hitam, spidol putih. Tinggal bunganya. Aku nggak ngerti artinya, jadi kupilih yang kelihatan seperti dia.', 'senyum']],
     bungaTutup: [['', 'Dan satu buku saku kecil, isinya perjalanan kami sejak Januari 2025. Sisanya kukosongkan, supaya dia bisa menulis juga.']],
     mobilBuka: [['', '2 Oktober 2026. Dia baru selesai kelas. Dia kira kami cuma mau ke Pakuwon.']],
@@ -324,7 +326,9 @@ const CERITA = {
   // 9 November sampai awal Desember 2026.
   // Kedekatan fisik dan permintaan yang terlalu pribadi sengaja tidak ditampilkan dan tidak dirinci.
   bab10: {
-    buka: [['', 'Hari demi hari jalan lagi. Kami tetap ke kafe, tetap belajar bareng. Tapi ada yang beda.']], // [FAKTA]
+    buka: [['', 'Dia bilang mau nemenin aku lagi. Jadi hari demi hari jalan lagi. Kami tetap ke kafe, tetap belajar bareng.']], // [FAKTA]
+    belajar: ['Kalkulus. Dia serius banget.', 'Aku sibuk nunjukin dia ke kamera. Dia nggak sadar.', 'Terus dia nyender.', 'Sebentar itu, kepalaku diam.'], // [FAKTA] dari videomu, [KARANG] kalimatnya
+    sesudahBelajar: [['', 'Di sampingnya, rasanya seperti dulu. Yang beda itu malamnya.']], // [FAKTA] tenang di sampingnya, [KARANG] kalimatnya
     tenang: 'Tenang',
     tahan: 'Tahan E untuk tenang',
     malam: [
@@ -394,6 +398,33 @@ const CERITA = {
     ]
   },
 
+  // Pembuka bab 12, bagian 1: album bersama yang masih ada sesudah putus.
+  album: {
+    judul: 'Album kita', jumlah: '220 foto', // [FAKTA] jumlahnya
+    orang: '2 orang', pemilik: 'pemilik', bisa: 'bisa lihat dan tambah foto',
+    teks: ['Albumnya belum kuhapus.', 'Masih ada dua orang di sini.', 'Kamu masih suka lihat juga?', 'Albumnya nggak bilang.'], // [FAKTA] pertanyaannya, [KARANG] kalimatnya
+    hint: 'Tahan \u2191 terus ke atas',
+    tanggal: ['Des 2026', 'Nov 2026', 'Okt 2026', 'Sep 2026', '28 Agu 2026'],
+    sebelum: ['14 Agu 2026', 'Jul 2026', 'Apr 2026', 'Jul 2025', 'Feb 2025', '12 Jan 2025'], // foto sudah habis, waktunya tetap mundur
+    lewat: 'Fotonya habis. Waktunya belum.'
+  },
+  // Pembuka bab 12, bagian 2: mesin waktu anak aktuaria. Yang bisa diubah cuma bagianku. [KARANG]
+  simulasi: {
+    tgl: '12 Jan 2025', putaran: 'PUTARAN',
+    buka: ['Kalau semuanya bisa diulang dari nol,', 'aku ubah apa dulu?'],
+    ubah: [
+      { t: 'Langsung kirim info beasiswanya', aku: 'Ini info beasiswanya. Semoga kamu lolos.', cerita: 'Kali ini infonya sampai hari itu juga.' },
+      { t: 'Nggak buru-buru nembak', aku: 'Kita kenalan pelan-pelan aja, ya.', cerita: 'Kali ini aku menunggu sampai kami lebih kenal.' },
+      { t: 'Jujur soal minum', aku: 'Semalam aku minum. Aku mau kamu dengar dari aku.', cerita: 'Kali ini aku bilang sebelum dia harus bertanya.' }
+    ],
+    hasil: 'Hasil: belum ketemu', lagi: ['Ulang.', 'Ulang lagi.', 'Lagi.'],
+    kecil: ['nggak ketiduran sebelum sate padang', 'tanya dulu, baru menebak', 'dengar sampai selesai', 'berhenti waktu dia bilang nggak mau', 'nggak memblokir', 'bilang jangan pergi'],
+    macet: ['Dia: bukan variabel.', 'Tidak bisa dihitung.'],
+    legenda: ['bagianku', 'bagian dia'],
+    sadar: ['220 putaran. Yang bisa kuubah cuma aku.', 'Jadi seandainya benar-benar dari nol,', 'aku tetap harus menunggu kamu yang jawab.'],
+    sambung: 'Menghubungkan...'
+  },
+
   // Malam yang sama dengan pembuka. Tiga saat diulang; kali ini yang tercoret justru kalimat yang dulu keluar. [KARANG]
   // Mesin ini hanya bisa mengulang bagianku. Jawaban dia sengaja tidak dikarang.
   bab12: {
@@ -420,8 +451,65 @@ const CERITA = {
     hijau: 'Tapi waktu tetap harus jalan.'
   },
 
-  // Sesudahnya. Buku yang sama dengan prolog, tapi kali ini tidak ada yang dicoret.
+  // Hari-hari indah, diputar sekali lagi. Satu lagu utuh, tanpa tombol. Kejadiannya [FAKTA] dari timeline, kalimatnya [KARANG].
+  // urutan: [panjang dalam bar, adegan, tanggal, [[mulai, selesai, kalimat]]]. mulai dan selesai 0..1 dari panjang adegannya. Jumlah bar jangan diubah supaya tetap pas dengan lagunya.
   bab13: {
+    urutan: [
+      [4, 'telepon', 'Jan 2025', [[0.24, 0.94, 'Kali ini nggak ada yang mau kuubah.']]],
+      [4, 'parkour', 'Agu 2026', [[0.12, 0.9, 'Kamu jago banget parkour. Aku ketinggalan terus.']]],
+      [4, 'feb', '28 Agu 2026, 16.45', [[0.3, 0.94, 'Pertama kalinya aku lihat kamu beneran.']]],
+      [4, 'gelex', '', [[0.1, 0.8, 'Kita muterin semua tenda.']]],
+      [4, 'tako', '', [[0.1, 0.9, 'Takoyaki, minum, dan cerita sampai jam delapan.']]],
+      [4, 'motor', '', [[0.1, 0.8, 'Pulangnya kita motoran.']]],
+      [4, 'spion', ''],
+      [4, 'konser', '29 Agu 2026'],
+      [2, 'selfie', ''],
+      [4, 'tangan', '', [[0.5, 0.95, 'Biar nggak ilang.']]],
+      [3, 'jalan', '', [[0.06, 0.94, 'Kita ayun-ayunin tangan sampai parkiran.']]],
+      [2, 'booth', '2 Sep 2026'],
+      [2, 'jibbits', '6 Sep 2026'],
+      [2, 'buket', ''],
+      [4, 'mayi', '2 Okt 2026'],
+      [5, 'gelap', '', [[0.1, 0.46, 'Aku tahu lanjutannya.'], [0.55, 0.95, 'Tapi yang ini juga beneran.']]],
+      [4, 'sushi', '', [[0.08, 0.9, 'Nggak harus urut. Yang penting pernah ada.']]],
+      [5, 'belajar', '', [[0.1, 0.8, 'Kamu nyender sambil tetap nulis.']]],
+      [5, 'eskrim', '', [[0.06, 0.6, 'Es krim McD Jakal, malam-malam.']]],
+      [5, 'chat', '', [[0.7, 0.98, 'Yang itu kuberi bintang.']]],
+      [5, 'sma', '', [[0.08, 0.8, 'Kamu pernah kuajak lihat SMA-ku, malam-malam.']]],
+      [5, 'lampu', '', [[0.1, 0.8, 'Lampu merah yang kuharap lama.']]],
+      [6, 'kamu', '', [[0.03, 0.3, 'Cara kamu ketawa.'], [0.34, 0.49, 'Cara kamu kaget.'], [0.51, 0.65, 'Cara kamu malu.'], [0.69, 0.97, 'Cara kamu lihat aku.']]],
+      [6, 'kilat', ''],
+      [5.5, 'cahaya', ''],
+      [14, 'pudar', '', [[0.1, 0.42, 'Aku cuma mau merasakannya sekali lagi.']]]
+    ],
+    chat: [ // [ASLI], yang terakhir yang diberi bintang
+      ['dia', 'iyaa keren juga lu ya'], ['dia', 'eh aku lupa, semangatnya'], ['dia', 'kak liki, thank you so much for today, really enjoyed it'], ['aku', 'kamsia sudah menjadi my first gelek date'], ['dia', 'y km jg first aku kok'], ['dia', 'I CANT STOP TOO I REALLY ENJOYEDDDDD THE DATE YH', 1]
+    ]
+  },
+
+  // Malam tahun baru, tepat sebelum lagu penutup. Kata-katanya dari Riki sendiri [ASLI]. Angka = detik di audio/ingat.mp3
+  tahunBaru: {
+    kata: [
+      [4.5, 8.9, 'Sometimes I wish I could go back in time.'],
+      [9.1, 13.1, 'I\'ve always hated letting go.'],
+      [13.4, 17.7, 'I hate the last episode of a show I love.'],
+      [18, 22.2, 'I hate the last day of a vacation.'],
+      [22.5, 26.6, 'And I hate the last day of the year.'],
+      [27.4, 31.1, 'But now I\'m forced to move on.'],
+      [31.4, 35.4, 'I don\'t even know if I want to.'],
+      [35.8, 40, 'I\'m scared that moving on means forgetting.'],
+      [40.3, 44.3, 'Forgetting the moments, forgetting you.'],
+      [44.7, 48.4, 'And even if I remember what happened,'],
+      [48.6, 52.1, 'I\'m scared I forget how it felt.'],
+      [53.4, 57.4, 'I wish I could go back,'],
+      [57.9, 62.4, 'not to change anything,'],
+      [65, 72.4, 'just to feel it one more time.']
+    ],
+    kredit: ['TAMAT', 'episode terakhir', '', 'terima kasih', 'sudah menonton'] // [KARANG]
+  },
+
+  // Sesudahnya. Buku yang sama dengan prolog, tapi kali ini tidak ada yang dicoret.
+  bab14: {
     buka: [['', 'Buku catatan itu masih ada. Halaman terakhirnya masih sama.']],
     tgl: 'Desember 2026',
     halaman: [

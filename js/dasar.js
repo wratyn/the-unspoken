@@ -77,36 +77,53 @@ function gambarTerbelah(c, st) {
   else if (st.judul) txt(c, st.judul, W / 2, 9, '#ffe9c2', { al: 'c' });
   gambarChat(c, st, 116, 30, 152, st.bawah || 142);
 }
+function ukurPesan(m) {
+  if (m.tgl) { m.h = 11; return m.h; } // pemisah tanggal
+  if (!m.l) { m.l = wrap(m.t, 116); m.w = Math.max(...m.l.map(textW)) + 12; m.h = m.l.length * 10 + 6; }
+  return m.h;
+}
+// st.gulir = seberapa jauh digeser ke atas dari pesan terbaru (0 = paling bawah). Lihat gulirTick di engine.js.
 function gambarChat(c, st, x, y0, w, y1) {
+  usap.T = T; usap.st = st; st.gulir = st.gulir || 0;
+  let isi = 8 + (st.ketik ? 14 : 0); for (const m of st.list) isi += ukurPesan(m) + 4;
+  st.maks = Math.max(0, isi - (y1 - y0)); if (st.gulir > st.maks) st.gulir = st.maks;
   c.save(); c.beginPath(); c.rect(x - 4, y0, w + 8, y1 - y0); c.clip();
-  let y = y1 - 4 + (st.geser || 0);
+  let y = y1 - 4 + (st.geser || 0) + Math.round(st.gulir);
   if (st.geser > 0) st.geser = Math.max(0, st.geser - 1.5);
   if (st.ketik) {
     y -= 14;
     if (st.ketik === 1) { panel(c, x, y, 25, 12, '#4a3a5c', '#5d4a72'); for (let i = 0; i < 3; i++) R(c, x + 6 + i * 5, y + 5 - (Math.floor(T / 8) % 3 === i ? 1 : 0), 2, 2, '#f3c677'); }
     else txt(c, st.ketik, x + 2, y + 2, '#a08bb0');
   }
-  for (let i = st.list.length - 1; i >= 0 && y > y0 - 40; i--) {
-    const m = st.list[i];
-    if (!m.l) { m.l = wrap(m.t, 116); m.w = Math.max(...m.l.map(textW)) + 12; m.h = m.l.length * 10 + 6; }
-    y -= m.h + 4;
+  for (let i = st.list.length - 1; i >= 0 && y > y0; i--) {
+    const m = st.list[i]; y -= m.h + 4; if (y > y1) continue;
+    if (m.tgl) { const k = textW(m.tgl) / 2 + 6; txt(c, m.tgl, x + w / 2, y + 2, '#a08bb0', { al: 'c' }); R(c, x, y + 5, w / 2 - k, 1, '#3a2f4c'); R(c, x + w / 2 + k, y + 5, w / 2 - k, 1, '#3a2f4c'); continue; }
     const me = m.d === 'aku', px = me ? x + w - m.w : x;
     panel(c, px, y, m.w, m.h, me ? '#3f8380' : '#4a3a5c', me ? '#5fa39c' : '#5d4a72');
     m.l.forEach((ln, k) => txt(c, ln, px + 6, y + 4 + k * 10, me ? '#f4fff8' : '#ffeedd'));
   }
   c.restore();
+  if (st.maks > 0) { // batang geser, lebih terang waktu dipakai
+    const t = y1 - y0 - 4, h = Math.max(12, t * (y1 - y0) / isi), k = clamp(1 - (T - (st.geserT || -999) - 50) / 40, 0, 1);
+    R(c, x + w + 6, y0 + 2, 2, t, '#2a2342'); R(c, x + w + 6, y0 + 2 + (t - h) * (1 - st.gulir / st.maks), 2, h, k > 0.3 ? '#f3c677' : '#6d5a8c');
+  }
+  if (st.baru) { const s = '\u2193 pesan baru', k = textW(s) + 12; panel(c, x + (w - k) / 2, y1 - 17, k, 14, '#2a2342', '#f3c677'); txt(c, s, x + w / 2, y1 - 14, '#ffe9c2', { al: 'c' }); }
 }
+// Pesan baru: kalau lagi baca yang lama, posisinya ditahan. Kalau aku yang kirim, balik ke paling bawah.
 function* kirim(st, d, t, ketik) {
-  if (d === 'dia') { st.ketik = 1; yield* wait(ketik || 34 + t.length); st.ketik = null; }
-  st.list.push({ d, t }); st.geser = 14;
+  const baca = () => (st.gulir || 0) > 3;
+  if (d === 'dia') { if (baca()) st.gulir += 14; st.ketik = 1; yield* wait(ketik || 34 + t.length); st.ketik = null; if (baca()) st.gulir -= 14; }
+  const m = { d, t }; st.list.push(m);
+  if (d === 'dia' && baca()) { st.gulir += ukurPesan(m) + 4; st.baru = true; } else { st.geser = 14; st.turun = true; }
   d === 'dia' ? sfx.masuk() : sfx.kirim();
   yield* wait(26);
 }
 
+const petunjukGeser = (st, s) => s + (st.maks > 0 ? '     \u2191 \u2193 geser chat' : '');
 // Kirim satu per satu; pesan milik aku menunggu pemain menekan E
 function* obrolan(st, list) {
   for (const [d, t] of list) {
-    if (d === 'aku') { ui.hint = 'E: kirim'; st.siap = true; while (!hit.A) yield; ui.hint = null; st.siap = false; yield* kirim(st, d, t); }
+    if (d === 'aku') { st.siap = true; while (!hit.A) { ui.hint = petunjukGeser(st, 'E: kirim'); yield; } ui.hint = null; st.siap = false; yield* kirim(st, d, t); }
     else yield* kirim(st, d, t, 26 + t.length * 0.6);
   }
   yield* wait(30);

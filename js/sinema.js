@@ -306,7 +306,7 @@ function latarPulang() {
   dgrad(q, 0, 148, L, 68, ['#3a3058', '#2a2348', '#191534']); R(q, 0, 147, L, 1, '#6d5c88'); R(q, 0, 163, L, 2, '#15112c'); R(q, 0, 162, L, 1, '#5a4c78');
   for (let x = 0; x < L; x += 18) R(q, x, 149, 1, 13, '#2c2549'); for (let i = 0; i < 1500; i++) R(q, r() * L, 166 + r() * 50, 1 + r() * 2, 1, r() < 0.5 ? '#3a3260' : '#141028'); for (let x = 20; x < L; x += 60) R(q, x, 190, 30, 2, '#6a5c84');
   for (const x of LP) { R(q, x, 44, 3, 106, '#0f0d20'); R(q, x + 2, 44, 1, 106, '#3b345c'); R(q, x - 3, 146, 9, 4, '#0f0d20'); R(q, x, 42, 18, 2, '#0f0d20'); R(q, x + 11, 44, 9, 3, '#fff3cf'); }
-  for (const [x, c1, c2] of [[1010, '#8c3f58', '#5c2a42'], [1050, '#40608c', '#2c4266'], [1088, '#a8a0b8', '#6c667e'], [1236, '#3f6f74', '#2b5258'], [1274, '#8c3f58', '#5c2a42'], [1314, '#5c5470', '#403a54'], [1352, '#b88a4c', '#7c5a34']]) motor(q, x, 151, c1, c2);
+  for (const [x, c1, c2] of [[1010, '#8c3f58', '#5c2a42'], [1050, '#34353f', '#1f1f28'], [1088, '#a8a0b8', '#6c667e'], [1236, '#3f6f74', '#2b5258'], [1274, '#8c3f58', '#5c2a42'], [1314, '#5c5470', '#403a54'], [1352, '#b88a4c', '#7c5a34']]) motor(q, x, 151, c1, c2);
   o.dkt = dkt;
   // benda dekat kamera, kabur
   const [fg, d] = mk(1100, H);
@@ -427,7 +427,7 @@ const SHOT = {
   }
 };
 const _mk = [];
-function motorKecil(i) { if (!_mk[i]) { const [cn, c] = mk(60, 44); const w = [['#8c3f58', '#5c2a42'], ['#40608c', '#2c4266'], ['#a8a0b8', '#6c667e'], ['#3f6f74', '#2b5258'], ['#b88a4c', '#7c5a34']][i]; motor(c, 30, 42, w[0], w[1]); _mk[i] = pudar(cn, 0.25, [0.62, 0.6, 0.85]); } return _mk[i]; }
+function motorKecil(i) { if (!_mk[i]) { const [cn, c] = mk(60, 44); const w = [['#8c3f58', '#5c2a42'], ['#34353f', '#1f1f28'], ['#a8a0b8', '#6c667e'], ['#3f6f74', '#2b5258'], ['#b88a4c', '#7c5a34']][i]; motor(c, 30, 42, w[0], w[1]); _mk[i] = pudar(cn, 0.25, [0.62, 0.6, 0.85]); } return _mk[i]; }
 let _ts = null;
 function tintSekali(cn, col) { if (!_ts) _ts = mk(W, H); const [o, x] = _ts; x.globalCompositeOperation = 'copy'; x.drawImage(cn, 0, 0); x.globalCompositeOperation = 'source-in'; x.fillStyle = col; x.fillRect(0, 0, W, H); return o; }
 

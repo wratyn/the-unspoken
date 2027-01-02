@@ -34,6 +34,7 @@ function susunChat(isi) {
   return [out, y];
 }
 function gambarIsiChat(c, st) {
+  usap.T = T; usap.st = null;
   R(c, 0, 0, W, H, '#0c0916');
   const g0 = st.gemetar || 0;
   c.save(); c.translate(Math.round(Math.sin(T * 1.7) * g0), Math.round(Math.cos(T * 2.3) * g0 * 0.7));
@@ -57,8 +58,8 @@ function* bacaChat(st, chat) {
   yield* wait(20);
   ui.hint = 'Tahan \u2193 untuk membaca';
   while (st.gulir < st.maks) {
-    if (st.beku > 0) { st.beku--; yield; continue; }
-    if (held.D || held.A) st.gulir += 0.95;
+    const u = ambilUsap(); if (st.beku > 0) { st.beku--; yield; continue; }
+    st.gulir = Math.max(-110, st.gulir + (held.D || held.A ? 0.95 : held.U ? -2 : clamp(-u, -4, 2.2)));
     for (const m of isi) if (!m.lihat && m.y - st.gulir < 116) {
       m.lihat = 1;
       if (m.keras) { st.beku = 80; ui.shake = 16; sfx.duk(); st.gemetar = Math.min(2.4, (st.gemetar || 0) + 0.4); ui.hint = 'Tahan \u2193'; } else if (!m.d) st.beku = 60;
@@ -382,14 +383,14 @@ function* bab9() {
 }
 
 // ---------- Judul ----------
-const BAB = [prolog, bab1, bab2, bab3, bab4, bab5, bab6, bab7, bab8, bab9, bab10, bab11, bab12, bab13]; // nomor 0 = prolog
+const BAB = [prolog, bab1, bab2, bab3, bab4, bab5, bab6, bab7, bab8, bab9, bab10, bab11, bab12, bab13, bab14]; // nomor 0 = prolog
 function* mainkan(i) {
   for (; i < BAB.length; i++) {
     ui.hint = ui.hold = ui.toast = null; ui.fadeCol = '#07060c'; lagu(null); suasana(null, 1.5);
     yield* kartu(i ? 'Bab ' + i : 'Prolog', CERITA.judul[i]);
     yield* BAB[i]();
   }
-  yield* penutup();
+  yield* tahunBaru(); yield* penutup();
 }
 function* titleScreen() {
   Object.assign(ui, { dlg: null, pick: null, card: null, hold: null, hint: null, bar: null, toast: null, fadeCol: '#07060c' });
@@ -399,11 +400,11 @@ function* titleScreen() {
     drawJalan(c, latarSore(), cam);
     glow(c, 270, 96, 140, '#ffb060', 0.3);
     shadow(c, 92, GY + 1, 20); drawP(c, AKU, 92, GY, 1, 'jalan', -1); shadow(c, 318, GY + 1, 20); drawP(c, DIA, 318, GY, 1, 'jalan', -1);
-    const s = 'the unspoken', tw = textW(s) * 4, x = W / 2 - tw / 2, k = clamp((T - t0 - 70) / 45, 0, 1);
-    txt(c, s, W / 2, 28, '#fff4dc', { al: 'c', sc: 4, sh: '#4a2a48' });
-    for (let q = 0; q < (tw + 16) * k; q += 2) R(c, x - 8 + q, 44 + Math.round(Math.sin(q * 0.05) * 3), 3, 3, '#d2566a');
+    const s = 'the unspoken', kecil = mode !== 'menu', tw = textW(s) * (kecil ? 2 : 4), x = W / 2 - tw / 2, k = clamp((T - t0 - 70) / 45, 0, 1);
+    txt(c, s, W / 2, 28, '#fff4dc', { al: 'c', sc: kecil ? 2 : 4, sh: '#4a2a48' });
+    for (let q = 0; q < (tw + 16) * k; q += 2) R(c, x - 8 + q, (kecil ? 43 : 44) + Math.round(Math.sin(q * 0.05) * 3), 3, 3, '#d2566a');
     const list = mode === 'menu' ? ['Mulai', 'Pilih bab'] : CERITA.judul.map((j, n) => (n || 'Prolog') + '. ' + j);
-    const w = 176, y0 = mode === 'menu' ? 162 : 51, b = mode === 'menu' ? 13 : 11;
+    const w = 176, y0 = mode === 'menu' ? 162 : 51, b = mode === 'menu' ? 13 : 10;
     panel(c, W / 2 - w / 2, y0, w, list.length * b + 7, '#241c31', '#8d7596');
     list.forEach((l, n) => { if (n === i) R(c, W / 2 - w / 2 + 3, y0 + 3 + n * b, w - 6, b, '#43345a'); txt(c, l, W / 2, y0 + 3 + (b >> 1) - 3 + n * b, n === i ? '#ffe0a0' : '#c4b3cf', { al: 'c' }); });
     if (mode === 'menu') txt(c, 'Memuat ejekan soal fisik dan hubungan yang berat.  M: suara', W / 2, 203, '#e8d4dc', { al: 'c', sh: '#2a1c2e' });
@@ -423,11 +424,11 @@ function* titleScreen() {
   }
 }
 
-// index.html?cutscene : langsung ke cutscene pulang konser (suara baru boleh menyala setelah ada tombol ditekan)
+// index.html?cutscene : langsung ke cutscene pulang konser. ?cutscene=belajar / indah / tahunbaru / album / simulasi untuk yang lain (suara baru boleh menyala setelah ada tombol ditekan)
 function* pratinjau() {
   ui.fade = 0; setLatar(() => {}); ui.hint = 'E: mulai cutscene';
   while (!hit.A) yield;
-  ui.hint = null; ui.fade = 1; yield* cutsceneGandeng();
+  ui.hint = null; ui.fade = 1; yield* ({ belajar: cutsceneBelajar, indah: bab13, tahunbaru: tahunBaru, album: cutsceneAlbum, simulasi: cutsceneSimulasi }[new URLSearchParams(location.search).get('cutscene')] || cutsceneGandeng)();
 }
 const pilihBab = parseInt(new URLSearchParams(location.search).get('bab'), 10);
 co = new URLSearchParams(location.search).has('cutscene') ? pratinjau() : pilihBab >= 0 && pilihBab < BAB.length ? mainkan(pilihBab) : titleScreen();

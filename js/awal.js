@@ -93,7 +93,9 @@ function* bab2() {
     if (st.cepat > 0) { c.globalAlpha = st.cepat * 0.5; R(c, 0, 0, W, H, (T >> 3) % 2 ? '#1b1a40' : '#6d5a8c'); c.globalAlpha = 1; }
     kotakChat(c, st);
   }, () => { if (st.k < 1) st.k += 0.02; });
-  st.list.push(...CERITA.bab1.pesan.map(t => ({ d: 'dia', t })));
+  // Semua chat Maum dari awal tetap ada, dan bisa digeser ke atas untuk dibaca lagi
+  let hari = ''; const tandai = (st, n) => { if (n !== hari) { hari = n; st.list.push({ tgl: n }); } };
+  tandai(st, CERITA.bab1.tglPesan); st.list.push(...CERITA.bab1.pesan.map(t => ({ d: 'dia', t })));
   yield* fadeTo(0, 50);
   yield* dialog(S.buka);
   const pindah = n => { if (n !== st.bg) { st.lama = st.bg; st.bg = n; st.k = 0; suasana(n === 'gunung' ? 'gunung' : n === 'jepang' ? 'siang' : 'kampus', 2); } };
@@ -110,19 +112,20 @@ function* bab2() {
       st.cepat = 0;
       yield* wait(20);
     } else { st.judul = j.tgl; pindah(j.tempat); }
-    if (j.tempat === 'jepang') { yield* dialog(j.narasi); yield* obrolan(st, j.chat); continue; }
-    if (j.chat) yield* obrolan(st, j.chat);
+    if (j.tempat === 'jepang') { yield* dialog(j.narasi); tandai(st, st.judul); yield* obrolan(st, j.chat); continue; }
+    if (j.chat) { tandai(st, st.judul); yield* obrolan(st, j.chat); }
     if (j.narasi) yield* dialog(j.narasi);
   }
   yield* fadeTo(1, 40);
   suasana('kamar', 1); lagu('malam');
   yield* dialog(S.langsungBuka);
-  const lg = { list: [], judul: '14 Agu 2026', kenal: 1, bawah: 194 };
+  const lg = { list: st.list, judul: '14 Agu 2026', kenal: 1, bawah: 194 }; tandai(lg, lg.judul);
   setLatar(c => gambarTerbelah(c, lg));
   yield* fadeTo(0, 40);
   yield* obrolan(lg, S.langsung);
-  yield* wait(30);
-  lg.bawah = 142; lg.list = []; sfx.notif(); lg.t = 0; lg.naik = true;
+  // jeda untuk membaca ulang sebelum teleponnya mulai
+  while (!hit.A) { ui.hint = petunjukGeser(lg, S.telepon); yield; } ui.hint = null; yield;
+  lg.bawah = 142; lg.list = []; lg.gulir = 0; sfx.notif(); lg.t = 0; lg.naik = true;
   const dasarUp = scene.update;
   scene.update = () => { if (dasarUp) dasarUp(); if (lg.naik) if (lg.t < 3600) lg.t += 30; };
   yield* wait(130);
@@ -364,7 +367,7 @@ function* bab4() {
   lagu('malam');
   setLatar(c => {
     gambarTerbelah(c, mlm);
-    const m = mlm.list[mlm.list.length - 1]; if (mlm.bintang && m.w) { c.save(); c.translate(116 + m.w + 10, 138 - m.h / 2); c.fillStyle = '#f3c677'; bintang(c, 0, 0, 5, '#f3c677', 2); c.fill(); c.restore(); }
+    const m = mlm.list[mlm.list.length - 1]; if (mlm.bintang && m.w && mlm.gulir < 110 - m.h) { c.save(); c.beginPath(); c.rect(110, 30, 164, 112); c.clip(); c.translate(116 + m.w + 10, 138 - m.h / 2 + Math.round(mlm.gulir)); c.fillStyle = '#f3c677'; bintang(c, 0, 0, 5, '#f3c677', 2); c.fill(); c.restore(); }
   });
   yield* fadeTo(0, 40);
   yield* obrolan(mlm, S.chat);
